@@ -9,7 +9,7 @@ export const serverConfig = {
   cookieSecure: env.NODE_ENV === 'production',
   appUrl: env.APP_URL ?? env.ORIGIN ?? 'http://localhost:5173',
   turnstile: {
-    enabled: env.ENABLE_TURNSTILE === 'true',
+    enabled: env.ENABLE_TURNSTILE === 'true' || env.PUBLIC_ENABLE_TURNSTILE === 'true',
     secret: env.TURNSTILE_SECRET_KEY ?? ''
   },
   rateLimit: {

@@ -1,0 +1,38 @@
+services:
+  mongodb:
+    image: mongo:7-jammy
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-admin}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-password}
+      MONGO_INITDB_DATABASE: ${MONGODB_DB:-blockwatch}
+    volumes:
+      - blockwatch_mongo_data:/data/db
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      args:
+        PUBLIC_TURNSTILE_SITE_KEY: ${PUBLIC_TURNSTILE_SITE_KEY:-}
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3000
+      MONGODB_URI: ${MONGODB_URI:-mongodb://admin:password@mongodb:27017/blockwatch?authSource=admin}
+      MONGODB_DB: ${MONGODB_DB:-blockwatch}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in your .env}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      PUBLIC_ENABLE_TURNSTILE: ${PUBLIC_ENABLE_TURNSTILE:-false}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      COOLDOWN_SECONDS: ${COOLDOWN_SECONDS:-30}
+      RATE_LIMIT_REQUESTS_PER_MINUTE: ${RATE_LIMIT_REQUESTS_PER_MINUTE:-8}
+      RATE_LIMIT_REQUESTS_PER_HOUR: ${RATE_LIMIT_REQUESTS_PER_HOUR:-60}
+      SERVER_CACHE_DURATION: ${SERVER_CACHE_DURATION:-60}
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+
+volumes:
+  blockwatch_mongo_data:

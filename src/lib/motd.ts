@@ -23,18 +23,18 @@ const STYLE_CODES: Record<string, string> = {
   l: 'bold', o: 'italic', n: 'underline', m: 'strike', k: 'obfuscated'
 };
 
-export const COLOR_SWATCHES = Object.entries(MINECRAFT_COLORS).map(([code, hex]) => ({
-  code,
-  hex,
-  name: COLOR_NAMES[code]
-}));
-
 const COLOR_NAMES: Record<string, string> = {
   '0': 'Black', '1': 'Dark Blue', '2': 'Dark Green', '3': 'Dark Aqua',
   '4': 'Dark Red', '5': 'Dark Purple', '6': 'Gold', '7': 'Gray',
   '8': 'Dark Gray', '9': 'Blue', a: 'Green', b: 'Aqua',
   c: 'Red', d: 'Light Purple', e: 'Yellow', f: 'White'
 };
+
+export const COLOR_SWATCHES = Object.entries(MINECRAFT_COLORS).map(([code, hex]) => ({
+  code,
+  hex,
+  name: COLOR_NAMES[code]
+}));
 
 function escapeHtml(value: string): string {
   return value
@@ -49,13 +49,19 @@ function normalize(text: string): string {
   return text.replace(/&([0-9a-fk-orx#])/gi, '§$1');
 }
 
-/** Strip all formatting codes to get the human-visible length. */
-export function getVisibleLength(text: string): number {
+/** Strip every formatting code, including long-form hex, from a string. */
+export function stripMinecraftCodes(text: string): string {
   return normalize(text)
     .replace(/§x(?:§[0-9a-f]){6}/gi, '')
-    .replace(/§[0-9a-fk-or#](?:[0-9a-f]{5})?/gi, '')
+    .replace(/§#[0-9a-f]{6}/gi, '')
+    .replace(/§[0-9a-fk-or]/gi, '')
     .replace(/&#[0-9a-f]{6}/gi, '')
-    .length;
+    .trim();
+}
+
+/** Strip all formatting codes to get the human-visible length. */
+export function getVisibleLength(text: string): number {
+  return stripMinecraftCodes(text).length;
 }
 
 /** Render formatted Minecraft text as safe HTML with inline styles. */

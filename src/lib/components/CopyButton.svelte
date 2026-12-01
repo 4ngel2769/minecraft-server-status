@@ -2,11 +2,7 @@
   import { Check, Copy } from 'lucide-svelte';
   import { toast } from '$lib/stores/toast';
 
-  interface Props {
-    text: string;
-    label?: string;
-    compact?: boolean;
-  }
+  interface Props { text: string; label?: string; compact?: boolean }
   let { text, label = 'Copy', compact = false }: Props = $props();
 
   let copied = $state(false);
@@ -17,7 +13,7 @@
     try {
       await navigator.clipboard.writeText(text);
       copied = true;
-      toast('Copied to clipboard', text.length > 60 ? `${text.slice(0, 57)}…` : text, 'success');
+      toast('Copied', text.length > 60 ? `${text.slice(0, 57)}…` : text, 'success');
       clearTimeout(timer);
       timer = setTimeout(() => (copied = false), 1800);
     } catch {

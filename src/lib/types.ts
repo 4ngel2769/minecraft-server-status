@@ -24,8 +24,13 @@ export interface PlayerInfo {
 
 export interface MotdData {
   raw: string[];
-  html: string;
   clean: string[];
+}
+
+export interface QueryData {
+  gametype?: string;
+  map?: string;
+  plugins?: string[];
 }
 
 export interface ServerStatus {
@@ -41,7 +46,8 @@ export interface ServerStatus {
   motd?: MotdData;
   ping?: number;
   icon?: string;
-  dns?: {
+  query?: QueryData;
+  dns: {
     hostname: string;
     ip?: string;
     srv?: { host: string; port: number };
@@ -62,6 +68,7 @@ export interface StatusError {
   message: string;
   suggestion: string;
   status: number;
+  retryAfter?: number;
 }
 
 export type StatusResponse =

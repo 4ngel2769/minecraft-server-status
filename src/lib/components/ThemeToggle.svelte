@@ -5,8 +5,7 @@
   let dark = $state(true);
 
   onMount(() => {
-    const stored = localStorage.getItem('blockwatch:theme');
-    dark = stored ? stored === 'dark' : true;
+    dark = localStorage.getItem('blockwatch:theme') !== 'light';
     apply();
   });
 

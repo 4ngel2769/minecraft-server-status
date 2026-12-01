@@ -1,0 +1,13 @@
+.git
+.github
+node_modules
+build
+.svelte-kit
+tests
+.env
+.env.*
+README.md
+CONTRIBUTING.md
+SECURITY.md
+LICENSE
+*.log
