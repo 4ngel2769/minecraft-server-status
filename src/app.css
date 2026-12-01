@@ -1,0 +1,334 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'MinecraftPixel';
+  src: url('/fonts/MinecraftDefault-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@theme {
+  --color-ink: #0a0d0b;
+  --color-surface: #0e1310;
+  --color-panel: #121814;
+  --color-panel-raised: #172019;
+  --color-line: #26342a;
+  --color-line-bright: #3b5a44;
+  --color-grass: #79e28f;
+  --color-grass-deep: #3faf63;
+  --color-gold: #f2c14e;
+  --color-danger: #ff7373;
+  --color-cyan: #6bd7d0;
+  --color-violet: #b892ff;
+  --color-muted: #93a398;
+  --color-faint: #66766b;
+  --color-text: #e8f1ea;
+  --font-pixel: 'MinecraftPixel', ui-monospace, 'SFMono-Regular', monospace;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  background: var(--color-ink);
+  color: #e8f1ea;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(900px 500px at 50% -180px, rgba(63, 175, 99, 0.16), transparent 70%),
+    var(--color-ink);
+}
+
+/* Fine pixel grid, fades out down the page */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(121, 226, 143, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(121, 226, 143, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 75%);
+}
+
+::selection {
+  background: rgba(121, 226, 143, 0.28);
+  color: #fff;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-grass);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: #2c3a30;
+  border: 2px solid var(--color-ink);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f5a46;
+}
+
+@layer components {
+  /* Chunky, slightly offset panel inspired by block edges */
+  .pixel-panel {
+    position: relative;
+    background: linear-gradient(180deg, rgba(23, 32, 25, 0.96), rgba(15, 21, 17, 0.96));
+    border: 1px solid var(--color-line);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.03),
+      4px 4px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  .pixel-panel::before,
+  .pixel-panel::after {
+    content: '';
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: var(--color-line-bright);
+    pointer-events: none;
+  }
+  .pixel-panel::before {
+    top: -1px;
+    left: -1px;
+  }
+  .pixel-panel::after {
+    right: -1px;
+    bottom: -1px;
+  }
+
+  .pixel-inset {
+    background: rgba(5, 9, 6, 0.7);
+    border: 1px solid var(--color-line);
+    box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.35);
+  }
+
+  .pixel-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--color-line-bright);
+    background: rgba(121, 226, 143, 0.06);
+    color: var(--color-grass);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .label-mono {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+
+  .field {
+    width: 100%;
+    background: rgba(5, 9, 6, 0.75);
+    border: 1px solid var(--color-line);
+    padding: 0.75rem 0.9rem;
+    color: #e8f1ea;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .field::placeholder {
+    color: #5d6c61;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-grass-deep);
+    box-shadow: 0 0 0 1px rgba(121, 226, 143, 0.25), 3px 3px 0 rgba(0, 0, 0, 0.4);
+  }
+  .field[data-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-line-bright);
+    background: var(--color-panel-raised);
+    color: #e8f1ea;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.5);
+  }
+  .btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+    border-color: var(--color-grass-deep);
+  }
+  .btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--color-grass);
+    border-color: #a5f0b6;
+    color: #08120b;
+    font-weight: 700;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #8ceca0;
+  }
+  .btn-danger {
+    border-color: rgba(255, 115, 115, 0.5);
+    color: var(--color-danger);
+  }
+  .btn-ghost {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: rgba(121, 226, 143, 0.07);
+    box-shadow: none;
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(121, 226, 143, 0.5); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 5px rgba(121, 226, 143, 0); }
+}
+
+@keyframes bar-stripes {
+  from { background-position: 0 0; }
+  to { background-position: 28px 0; }
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+.striped-bar {
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.18) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.18) 50%, rgba(255, 255, 255, 0.18) 75%, transparent 75%);
+  background-size: 14px 14px;
+  animation: bar-stripes 1s linear infinite;
+}
+
+.scanline {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 90px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgba(121, 226, 143, 0.035), transparent);
+  animation: scan 14s linear infinite;
+}
+
+.mc-text {
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  line-height: 1.9;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.7);
+}
+
+.fade-up {
+  animation: fade-up 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mc-obfuscate {
+  0% { letter-spacing: 0.02em; filter: blur(0); }
+  50% { letter-spacing: -0.04em; filter: blur(1px); }
+  100% { letter-spacing: 0.03em; filter: blur(0); }
+}
+
+/* Alternate palette for people who prefer light interfaces. */
+[data-theme='light'] {
+  color-scheme: light;
+  --color-ink: #f4f7f3;
+  --color-surface: #ffffff;
+  --color-panel: #ffffff;
+  --color-panel-raised: #f7faf6;
+  --color-line: #d6e0d6;
+  --color-line-bright: #a8bfa9;
+  --color-grass: #2f914d;
+  --color-grass-deep: #6fcb86;
+  --color-gold: #a97410;
+  --color-danger: #c64646;
+  --color-cyan: #227f78;
+  --color-violet: #7551b8;
+  --color-muted: #5b6b5f;
+  --color-faint: #829085;
+  --color-text: #16201a;
+}
+
+[data-theme='light'] body {
+  background: radial-gradient(900px 500px at 50% -180px, rgba(47, 145, 77, 0.12), transparent 70%), var(--color-ink);
+  color: var(--color-text);
+}
+
+[data-theme='light'] .pixel-panel {
+  background: linear-gradient(180deg, #ffffff, #f7faf6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 3px 3px 0 rgba(20, 40, 25, 0.12);
+}
+
+[data-theme='light'] .pixel-inset {
+  background: #f2f6f1;
+}
+
+[data-theme='light'] .field,
+[data-theme='light'] .btn {
+  color: var(--color-text);
+}
+
+[data-theme='light'] .btn-primary {
+  color: #ffffff;
+}
